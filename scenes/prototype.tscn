@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://u1u74lurd5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jv5u5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ixygg"]
+
+[node name="Prototype" type="Node3D" unique_id=1645862126]
+
+[node name="Levels" type="Node3D" parent="." unique_id=1064511349]
+
+[node name="Ground" type="StaticBody3D" parent="Levels" unique_id=1638802289]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground" unique_id=85499353]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground" unique_id=501654831]
+shape = SubResource("BoxShape3D_ixygg")
+
+[node name="Ground2" type="StaticBody3D" parent="Levels" unique_id=37778331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground2" unique_id=1131596076]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground2" unique_id=1008857693]
+shape = SubResource("BoxShape3D_ixygg")
+
+[node name="Ground3" type="StaticBody3D" parent="Levels" unique_id=1164024460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground3" unique_id=14684573]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground3" unique_id=1216784007]
+shape = SubResource("BoxShape3D_ixygg")
+
+[node name="Ground4" type="StaticBody3D" parent="Levels" unique_id=457721594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground4" unique_id=127848698]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground4" unique_id=753566516]
+shape = SubResource("BoxShape3D_ixygg")
+
+[node name="Ground5" type="StaticBody3D" parent="Levels" unique_id=262867264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground5" unique_id=960417000]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground5" unique_id=1262156296]
+shape = SubResource("BoxShape3D_ixygg")
+
+[node name="Ground6" type="StaticBody3D" parent="Levels" unique_id=255705870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground6" unique_id=1625837358]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground6" unique_id=338699313]
+shape = SubResource("BoxShape3D_ixygg")
+
+[node name="Ground7" type="StaticBody3D" parent="Levels" unique_id=1470279452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground7" unique_id=306829049]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground7" unique_id=488962301]
+shape = SubResource("BoxShape3D_ixygg")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=230840836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0541937, 4.55112)
