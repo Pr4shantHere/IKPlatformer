@@ -2,11 +2,30 @@
 
 [ext_resource type="PackedScene" uid="uid://dw2b16vn3dh65" path="res://scenes/player.tscn" id="1_ixygg"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ixygg"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_bottom_color = Color(0.11957311, 0.18144566, 0.23726678, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_20kwy"]
+sky_material = SubResource("ProceduralSkyMaterial_ixygg")
+
+[sub_resource type="Environment" id="Environment_nhfup"]
+background_mode = 2
+sky = SubResource("Sky_20kwy")
+
 [sub_resource type="BoxMesh" id="BoxMesh_jv5u5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ixygg"]
 
 [node name="Prototype" type="Node3D" unique_id=1645862126]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=743615868]
+environment = SubResource("Environment_nhfup")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1604803781]
+transform = Transform3D(-0.7888863, -0.59800017, 0.14161299, 0.41841418, -0.3538883, 0.8364763, -0.45009783, 0.7191376, 0.5293894, 0, 0.8971516, 2.3290334)
+shadow_enabled = true
 
 [node name="Levels" type="Node3D" parent="." unique_id=1064511349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
@@ -136,6 +155,24 @@ mesh = SubResource("BoxMesh_jv5u5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground14" unique_id=1648385048]
 shape = SubResource("BoxShape3D_ixygg")
 
+[node name="Ground18" type="StaticBody3D" parent="Levels" unique_id=104009762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground18" unique_id=685011228]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground18" unique_id=2000543260]
+shape = SubResource("BoxShape3D_ixygg")
+
+[node name="Ground19" type="StaticBody3D" parent="Levels" unique_id=1676890642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Levels/Ground19" unique_id=1724475865]
+mesh = SubResource("BoxMesh_jv5u5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground19" unique_id=284572406]
+shape = SubResource("BoxShape3D_ixygg")
+
 [node name="Ground15" type="StaticBody3D" parent="Levels" unique_id=88941655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
 
@@ -164,7 +201,7 @@ mesh = SubResource("BoxMesh_jv5u5")
 shape = SubResource("BoxShape3D_ixygg")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=230840836]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0541937, 4.55112)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5793197, 11.768245)
 
 [node name="Player" parent="." unique_id=154225716 instance=ExtResource("1_ixygg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
