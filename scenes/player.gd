@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
-const SPEED : float = 10.0
-
+@export var SPEED : float = 10.0
+@export var JUMP : float = 8.0
 
 var dir : float
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -18,6 +18,12 @@ func _physics_process(delta: float) -> void:
 	
 	# gravity
 	if not is_on_floor():
-		velocity.y -= gravity * delta
+		if velocity.y >= 0:
+			velocity.y -= gravity * delta
+		elif velocity.y < 0:
+			velocity.y -= gravity * delta * 1.5
+	
+	if Input.is_action_just_pressed("Space") && is_on_floor():
+		velocity.y = JUMP
 	
 	move_and_slide()
