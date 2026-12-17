@@ -24,7 +24,7 @@ sky = SubResource("Sky_20kwy")
 environment = SubResource("Environment_nhfup")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1604803781]
-transform = Transform3D(-0.7888863, -0.59800017, 0.14161299, 0.41841418, -0.3538883, 0.8364763, -0.45009783, 0.7191376, 0.5293894, 0, 0.8971516, 2.3290334)
+transform = Transform3D(-0.8418198, -0.49685857, 0.21088088, 0.41841418, -0.3538883, 0.8364763, -0.3409822, 0.792398, 0.50580287, 0, 0.8971516, 2.3290334)
 shadow_enabled = true
 
 [node name="Levels" type="Node3D" parent="." unique_id=1064511349]

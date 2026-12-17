@@ -14,7 +14,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	dir = Input.get_axis("Left", "Right")
-	velocity.x = lerpf(velocity.x, SPEED * dir, 15 * delta)
+	velocity.x = SPEED * dir
 	
 	# gravity
 	if not is_on_floor():
