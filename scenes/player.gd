@@ -6,6 +6,8 @@ extends CharacterBody3D
 var dir : float
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+@onready var jumpBufferingTimer = $Timers/JumpBufferingTimer
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -23,7 +25,14 @@ func _physics_process(delta: float) -> void:
 		elif velocity.y < 0:
 			velocity.y -= gravity * delta * 7
 	
-	if Input.is_action_just_pressed("Space") && is_on_floor():
-		velocity.y = JUMP
+	if Input.is_action_just_pressed("Space"):
+		jumpBufferingTimer.start()
+		if is_on_floor() && jumpBufferingTimer.is_stopped() == false:
+			jump()
 	
 	move_and_slide()
+
+
+func jump():
+	velocity.y = JUMP
+	jumpBufferingTimer.stop()
