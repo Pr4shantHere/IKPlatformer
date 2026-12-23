@@ -19,9 +19,9 @@ func _physics_process(delta: float) -> void:
 	# gravity
 	if not is_on_floor():
 		if velocity.y >= 0:
-			velocity.y -= gravity * delta
+			velocity.y -= 0.25
 		elif velocity.y < 0:
-			velocity.y -= gravity * delta * 1.5
+			velocity.y -= 0.75
 	
 	if Input.is_action_just_pressed("Space") && is_on_floor():
 		velocity.y = JUMP
