@@ -19,17 +19,18 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	dir = Input.get_axis("Left", "Right")
+	# doing this shenanigan to make movement in air less snappy
 	if is_on_floor():
 		velocity.x = SPEED * dir
 	else:
-		velocity.x = lerpf(velocity.x, SPEED * dir, 2.5 * delta)
+		velocity.x = lerpf(velocity.x, SPEED * dir, 5 * delta)
 	
 	# gravity
 	if is_on_floor() == false:
 		if velocity.y >= 0:
 			velocity.y = lerpf(velocity.y, -3.0, 5*delta)
 		elif velocity.y < 0:
-			velocity.y -= gravity * delta * 7
+			velocity.y -= gravity * delta * 10
 			currentCoyoteTimer -= delta
 	else:
 		jumping = false
