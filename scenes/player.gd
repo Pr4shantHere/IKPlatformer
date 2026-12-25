@@ -20,7 +20,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	dir = Input.get_axis("Left", "Right")
 	if is_on_floor():
-		velocity.x = lerpf(velocity.x, SPEED * dir, 50 * delta)
+		velocity.x = SPEED * dir
 	else:
 		velocity.x = lerpf(velocity.x, SPEED * dir, 2.5 * delta)
 	
