@@ -14,6 +14,10 @@ size = Vector3(0.5629883, 0.20050049, 0.54785156)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vyb7"]
 albedo_color = Color(0.12591085, 0.12591085, 0.12591082, 1)
 
+[sub_resource type="Curve" id="Curve_20kwy"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.97727895, 0.0, 0, 0]
+point_count = 2
+
 [node name="Player" type="CharacterBody3D" unique_id=154225716]
 script = ExtResource("1_3vyb7")
 
@@ -37,3 +41,11 @@ surface_material_override/0 = SubResource("StandardMaterial3D_3vyb7")
 process_callback = 0
 wait_time = 0.05
 one_shot = true
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=576192578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49990296, 0)
+custom_aabb = AABB(-1.482, -1.482, -1.482, 2.964, 2.964, 2.964)
+lifetime = 0.75
+width = 1.482
+width_curve = SubResource("Curve_20kwy")
+color = Color(1, 1, 1, 0.34509805)

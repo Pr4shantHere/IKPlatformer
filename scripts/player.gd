@@ -23,14 +23,14 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		velocity.x = SPEED * dir
 	else:
-		velocity.x = lerpf(velocity.x, SPEED * dir, 5 * delta)
+		velocity.x = lerpf(velocity.x, SPEED * dir, 6 * delta)
 	
 	# gravity
 	if is_on_floor() == false:
 		if velocity.y >= 0:
 			velocity.y = lerpf(velocity.y, -3.0, 5*delta)
 		elif velocity.y < 0:
-			velocity.y -= gravity * delta * 10
+			velocity.y -= gravity * delta * 7
 			currentCoyoteTimer -= delta
 	else:
 		jumping = false
