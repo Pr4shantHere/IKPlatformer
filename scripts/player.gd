@@ -7,7 +7,7 @@ var dir : float
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var jumpBufferingTimer = $Timers/JumpBufferingTimer
-var coyoteTimer : float = 0.25
+var coyoteTimer : float = 0.35
 var currentCoyoteTimer : float = 0
 var jumping : bool = false
 
@@ -53,7 +53,3 @@ func jump():
 	velocity.y = JUMP
 	jumpBufferingTimer.stop()
 	currentCoyoteTimer = coyoteTimer
-
-
-# movement in air should be a little restrictive
-# velocity should be preserved, like velocity / direction before the jump should be preserved
