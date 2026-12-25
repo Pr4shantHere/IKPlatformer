@@ -14,6 +14,6 @@ func _process(delta: float) -> void:
 	targetPosition = player.position + offset
 	position = Vector3(
 		lerpf(position.x, targetPosition.x, followSpeed * delta),
-		lerpf(position.y, targetPosition.y, followSpeed * delta),
+		lerpf(position.y, targetPosition.y, followSpeed / 5 * delta), # slow follow on y axis
 		offset.z
 	)
