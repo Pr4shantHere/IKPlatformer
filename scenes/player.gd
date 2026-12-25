@@ -7,7 +7,8 @@ var dir : float
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var jumpBufferingTimer = $Timers/JumpBufferingTimer
-@onready var coyoteTimer = $Timers/CoyoteTimer
+var coyoteTimer : float = 0.2
+var currentCoyoteTimer : float = 0
 var jumping : bool = false
 
 # Called when the node enters the scene tree for the first time.
@@ -26,7 +27,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = lerpf(velocity.y, -3.0, 5*delta)
 		elif velocity.y < 0:
 			velocity.y -= gravity * delta * 7
-			coyoteTimer.start()
+			coyoteTimer -= delta
 	else:
 		jumping = false
 	
@@ -35,7 +36,7 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Space"):
 		jumpBufferingTimer.start()
-		if coyoteTimer.is_stopped() == false && jumping == false:
+		if coyoteTimer > 0.0 && jumping == false:
 			jump()
 		
 	if (is_on_floor() && jumpBufferingTimer.is_stopped() == false):
@@ -47,4 +48,4 @@ func _physics_process(delta: float) -> void:
 func jump():
 	velocity.y = JUMP
 	jumpBufferingTimer.stop()
-	coyoteTimer.stop()
+	coyoteTimer = 0.2
