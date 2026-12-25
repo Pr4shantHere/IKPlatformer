@@ -7,7 +7,7 @@ var dir : float
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var jumpBufferingTimer = $Timers/JumpBufferingTimer
-var coyoteTimer : float = 0.2
+var coyoteTimer : float = 0.25
 var currentCoyoteTimer : float = 0
 var jumping : bool = false
 
@@ -19,7 +19,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	dir = Input.get_axis("Left", "Right")
-	velocity.x = SPEED * dir
+	if is_on_floor():
+		velocity.x = lerpf(velocity.x, SPEED * dir, 50 * delta)
+	else:
+		velocity.x = lerpf(velocity.x, SPEED * dir, 2.5 * delta)
 	
 	# gravity
 	if is_on_floor() == false:
@@ -27,7 +30,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = lerpf(velocity.y, -3.0, 5*delta)
 		elif velocity.y < 0:
 			velocity.y -= gravity * delta * 7
-			coyoteTimer -= delta
+			currentCoyoteTimer -= delta
 	else:
 		jumping = false
 	
@@ -36,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Space"):
 		jumpBufferingTimer.start()
-		if coyoteTimer > 0.0 && jumping == false:
+		if currentCoyoteTimer > 0.0 && jumping == false:
 			jump()
 		
 	if (is_on_floor() && jumpBufferingTimer.is_stopped() == false):
@@ -48,4 +51,8 @@ func _physics_process(delta: float) -> void:
 func jump():
 	velocity.y = JUMP
 	jumpBufferingTimer.stop()
-	coyoteTimer = 0.2
+	currentCoyoteTimer = coyoteTimer
+
+
+# movement in air should be a little restrictive
+# velocity should be preserved, like velocity / direction before the jump should be preserved
