@@ -29,3 +29,4 @@ func _process(delta: float) -> void:
 	
 	mousePos2D = get_viewport().get_mouse_position()
 	mousePos3D = dropPlane.intersects_ray(project_ray_origin(mousePos2D), project_ray_normal(mousePos2D))
+	$"../sphere".position = mousePos3D

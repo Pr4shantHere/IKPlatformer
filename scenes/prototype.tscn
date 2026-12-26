@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://u1u74lurd5"]
 
-[ext_resource type="Script" uid="uid://wgn1srdol81y" path="res://scripts/camera_system.gd" id="1_20kwy"]
+[ext_resource type="PackedScene" uid="uid://0kilaas3w3t5" path="res://scenes/camera.tscn" id="1_20kwy"]
 [ext_resource type="PackedScene" uid="uid://dw2b16vn3dh65" path="res://scenes/player.tscn" id="1_ixygg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ixygg"]
@@ -18,6 +18,11 @@ sky = SubResource("Sky_20kwy")
 [sub_resource type="BoxMesh" id="BoxMesh_jv5u5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ixygg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_20kwy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhfup"]
+albedo_color = Color(0.2988458, 0.8418497, 3.85046e-07, 1)
 
 [node name="Prototype" type="Node3D" unique_id=1645862126]
 
@@ -499,9 +504,13 @@ mesh = SubResource("BoxMesh_jv5u5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Levels/Ground45" unique_id=2146608990]
 shape = SubResource("BoxShape3D_ixygg")
 
-[node name="Camera" type="Camera3D" parent="." unique_id=230840836]
+[node name="Camera" parent="." unique_id=741632450 instance=ExtResource("1_20kwy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.579, 15)
-script = ExtResource("1_20kwy")
 
 [node name="Player" parent="." unique_id=154225716 groups=["player"] instance=ExtResource("1_ixygg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="sphere" type="MeshInstance3D" parent="." unique_id=1812456042]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("SphereMesh_20kwy")
+surface_material_override/0 = SubResource("StandardMaterial3D_nhfup")

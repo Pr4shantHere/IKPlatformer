@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://0kilaas3w3t5"]
+
+[ext_resource type="Script" uid="uid://wgn1srdol81y" path="res://scripts/camera_system.gd" id="1_cvpoc"]
+
+[node name="Camera" type="Camera3D" unique_id=741632450 groups=["camera"]]
+script = ExtResource("1_cvpoc")
