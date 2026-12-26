@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+# movement related stuff
 @export var SPEED : float = 10.0
 @export var JUMP : float = 16.0
 
@@ -11,14 +12,16 @@ var coyoteTimer : float = 0.35
 var currentCoyoteTimer : float = 0
 var jumping : bool = false
 
-# Called when the node enters the scene tree for the first time.
+# aiming gun related stuff
+
 func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	dir = Input.get_axis("Left", "Right")
+	
+	# BASIC MOVEMENT TECH-----
 	# doing this shenanigan to make movement in air less snappy
 	if is_on_floor():
 		velocity.x = SPEED * dir
@@ -34,15 +37,14 @@ func _physics_process(delta: float) -> void:
 			currentCoyoteTimer -= delta
 	else:
 		jumping = false
-	
 	if velocity.y > 0:
 		jumping = true
 	
+	# jumping
 	if Input.is_action_just_pressed("Space"):
 		jumpBufferingTimer.start()
 		if currentCoyoteTimer > 0.0 && jumping == false:
 			jump()
-		
 	if (is_on_floor() && jumpBufferingTimer.is_stopped() == false):
 		jump()
 
