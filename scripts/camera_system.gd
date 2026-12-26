@@ -11,6 +11,9 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
+	# look ahead
+	offset.x = lerpf(offset.x, player.dir * 3, 1.2 * delta)
+	
 	targetPosition = player.position + offset
 	position = Vector3(
 		lerpf(position.x, targetPosition.x, followSpeed * delta),
