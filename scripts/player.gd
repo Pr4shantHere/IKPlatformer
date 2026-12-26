@@ -53,9 +53,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	# rotating gun
-	mousePosition = camera.mousePos3D
-	var mousePosUnitVector = mousePosition.normalized()
-	var angle = atan2(mousePosUnitVector.y, mousePosUnitVector.x)
+	var targetVector : Vector3 = camera.mousePos3D - gun.global_position
+	var angle = atan2(targetVector.normalized().y, targetVector.normalized().x)
 	gun.rotation.z = angle
 	
 
